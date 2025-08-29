@@ -1,0 +1,26 @@
+package ru.netology.advice.config;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import ru.netology.advice.exeption.InvalidGredentials;
+import ru.netology.advice.exeption2.UnauthorizedUser;
+
+@ControllerAdvice
+public class GlobalExceptonHandler {
+    @ExceptionHandler(InvalidGredentials.class)
+    public ResponseEntity<String> handleInvalidCredentials(InvalidGredentials e) {
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(e.getMessage());
+    }
+
+    @ExceptionHandler(UnauthorizedUser.class)
+    public ResponseEntity<String> handleUnauthorizedUser(UnauthorizedUser e) {
+        System.out.println(e.getMessage()); // Требование: вывести в консоль
+        return ResponseEntity
+                .status(HttpStatus.UNAUTHORIZED)
+                .body(e.getMessage());
+    }
+}
