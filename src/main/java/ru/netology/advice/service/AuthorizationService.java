@@ -3,6 +3,7 @@ package ru.netology.advice.service;
 import org.springframework.stereotype.Service;
 import ru.netology.advice.exeption.InvalidGredentials;
 import ru.netology.advice.model.Authorities;
+import ru.netology.advice.exeption2.UnauthorizedUser;
 import ru.netology.advice.repository.UserRepository;
 import java.util.*;
 
